@@ -257,12 +257,59 @@ td b{color:var(--ink)}
 .sales-empty{padding:26px 0;text-align:center;color:var(--ink3);font-size:12px}
 .kpis6{grid-template-columns:repeat(6,1fr)}
 
+/* 榜单样式 */
+.rk-table td{padding:10px 10px}
+.rk-table .bar-cell .num{width:26px;text-align:right;flex-shrink:0;font-weight:700;color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.rk-table .who{display:flex;flex-direction:column;line-height:1.35}
+.rk-table .who b{font-size:12.5px}
+.rk-table .who .org{font-size:10.5px;color:var(--ink3)}
+.rk-table tr.rk-row.rk1 td{background:#fffbf2}
+.rk-table tr.rk-row.rk2 td{background:#fafbfe}
+.rk-table tr.rk-row.rk3 td{background:#fdfaf7}
+.rk-table tr.rk-row:hover td{background:#f7f9fd}
+.rk-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.rk-item{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;border:1px solid transparent}
+.rk-item.hot{background:#fafbfd;border-color:var(--line)}
+.rk-no{width:22px;height:22px;border-radius:7px;background:#f1f4f9;color:var(--ink3);font-size:11px;font-weight:750;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rk-no.n1{background:#fff3dc;color:#b97819}
+.rk-no.n2{background:#eef1f8;color:#58657c}
+.rk-no.n3{background:#fbeee5;color:#a96a3b}
+.rk-main{flex:1;min-width:0}
+.rk-top{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink);margin-bottom:5px}
+.rk-top b{font-weight:680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-bar{height:6px;background:#eef1f6;border-radius:4px;overflow:hidden}
+.rk-bar i{display:block;height:100%;border-radius:4px}
+.rk-sub{font-size:10.5px;color:var(--ink3);margin-top:4px}
+.rk-val{text-align:right;flex-shrink:0;min-width:52px}
+.rk-val b{display:block;font-size:16px;font-weight:750;color:var(--ink);line-height:1.1}
+.rk-val span{font-size:10px;color:var(--ink3)}
+.tag{font-size:10px;font-weight:700;padding:1px 7px;border-radius:10px;background:#f1f4f9;color:var(--ink3);white-space:nowrap}
+.tag.ok{background:var(--green-l);color:#137d5c}
+.tag.watch{background:var(--blue-l);color:#3b4fc4}
+.tag.warn{background:var(--amber-l);color:#a86413}
+.tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.tpl-card{border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:#fcfdff}
+.tpl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tpl-head b{font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.tpl-meta{font-size:10.5px;color:var(--ink3)}
+.tpl-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tpl-items{display:flex;flex-direction:column;gap:9px;margin-top:9px}
+.tpl-card.wide{grid-column:span 2}
+.tpl-card.wide .tpl-items{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.tpl-item .tt{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.tpl-item .tx{font-size:12px;color:var(--ink);line-height:1.75;margin-top:6px}
+.tpl-item .ph{color:#3b4fc4;background:var(--blue-l);border-radius:4px;padding:0 3px;font-weight:600}
+.tpl-copy{border:1px solid var(--line2);background:#fff;color:var(--ink2);font-size:10.5px;font-weight:600;padding:2px 9px;border-radius:12px;cursor:pointer;font-family:inherit;transition:.15s}
+.tpl-copy:hover{border-color:var(--blue);color:var(--blue)}
+.tpl-copy.done{background:var(--green-l);border-color:#c7ecdc;color:#137d5c}
+
 .fixed-sec{margin-top:42px;padding-top:8px;border-top:2px dashed var(--line2)}
 .fixed-sec .fk{font-size:11px;color:var(--ink3);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:3px 12px;display:inline-block;margin-top:-10px;margin-left:12px}
 .foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.9}
 .foot b{color:var(--ink2)}
 @media(max-width:1120px){.tabs-in{flex-wrap:wrap}.filter-group{margin-left:0;flex-wrap:wrap;row-gap:6px;justify-content:flex-start;width:100%;padding-top:8px;border-top:1px solid var(--line)}.tab-group{border-right:none;padding-right:0}.kpis6{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:1000px){.board,.grid2,.grid-hero,.compare-strip,.agent-grid,.agent-grid.g3,.agent-grid.g4{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.kpis6{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:23px}.sales-filter .sf-note{margin-left:0;white-space:normal}.sales-filter .sf-row{gap:7px}}
+@media(max-width:1000px){.board,.grid2,.grid-hero,.compare-strip,.agent-grid,.agent-grid.g3,.agent-grid.g4,.tpl-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.kpis6{grid-template-columns:repeat(2,1fr)}.tpl-card.wide{grid-column:auto}.tpl-card.wide .tpl-items{grid-template-columns:1fr}.hero h1{font-size:23px}.sales-filter .sf-note{margin-left:0;white-space:normal}.sales-filter .sf-row{gap:7px}}
 </style>
 </head>
 <body>
@@ -701,15 +748,9 @@ td b{color:var(--ink)}
   </div>
 
   <div class="card" style="margin-top:14px">
-    <h4>整体排名 TOP12 <span class="chip ok"><span class="dot"></span>按任务数</span></h4>
-    <div class="hint">组织内主管任务量排名；完整 19 人排名见下方明细表</div>
-    <div class="chart" id="c_s_rank" style="height:420px"></div>
-  </div>
-
-  <div class="card" style="margin-top:14px">
-    <h4>主管排名明细</h4>
-    <div class="hint">排名按任务数降序，任务数相同按活跃天数降序；未使用主管保留在榜尾。主用时段取四段口径中任务最多的一段，18 点后占比与周末占比用于识别非工作时间的隐性投入</div>
-    <div style="overflow-x:auto"><table class="sales-table" id="sales_table"></table></div>
+    <h4>主管排名明细 <span class="chip ok"><span class="dot"></span>按任务数降序</span></h4>
+    <div class="hint">排名按任务数降序，任务数相同按活跃天数降序；未使用主管保留在榜尾。主用时段取四段口径中任务最多的一段，18 点后占比用于识别非工作时间的隐性投入</div>
+    <div style="overflow-x:auto"><table class="sales-table rk-table" id="sales_table"></table></div>
   </div>
 
   <div class="grid2" style="margin-top:14px">
@@ -725,10 +766,29 @@ td b{color:var(--ink)}
     </div>
   </div>
 
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h4>高频场景 TOP6 <span class="chip watch"><span class="dot"></span>按任务量</span></h4>
+      <div class="hint">任务量最多的场景，右侧为占主管任务的比例</div>
+      <div class="rk-list" id="sales_freq_list"></div>
+    </div>
+    <div class="card">
+      <h4>高价值场景 TOP6 <span class="chip purple"><span class="dot"></span>综合价值分</span></h4>
+      <div class="hint">价值分 = 业务权重 45% + 完成率 25% + 覆盖主管 15% + 任务深度 15%（0-100）</div>
+      <div class="rk-list" id="sales_value_list"></div>
+    </div>
+  </div>
+
   <div class="card" style="margin-top:14px">
     <h4>场景明细</h4>
     <div class="hint">场景任务量、覆盖主管数、最高贡献主管与典型指令</div>
     <div style="overflow-x:auto"><table class="sales-table" id="sales_scene_table"></table></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h4>场景指令模版库 <span class="chip ok"><span class="dot"></span>可直接复制</span></h4>
+    <div class="hint">基于当前区间真实高频指令改写，蓝色花括号为待替换参数；按场景价值分排序，低价值场景（天气闲聊、账号权限）未纳入模版库</div>
+    <div class="tpl-grid" id="sales_tpl"></div>
   </div>
 
   <div class="insight sales-insight" id="sales_insight" style="margin-top:14px"></div>
@@ -739,6 +799,9 @@ td b{color:var(--ink)}
     <b>· 活跃口径：</b>所选区间内至少产生 1 条任务即视为活跃；活跃率 = 活跃主管数 ÷ 组织范围主管数；人均任务 = 任务数 ÷ 活跃主管数。<br>
     <b>· 排名与场景：</b>排名按任务数降序、活跃天数降序；场景按任务指令关键词规则归类，未命中归入「其他/复杂指令」。<br>
     <b>· 时段口径：</b>取任务创建时间（Asia/Shanghai）的整点小时统计，跨天任务按发起时间归属。「工作时段」为 9:00-18:00，「晚间」为 18:00-22:00，「夜间」为 22:00-24:00 与 0:00-6:00；周末为周六日全部任务。<br>
+    <b>· 场景价值分：</b>价值分（0-100）= 业务权重 45% + 完成率 25% + 覆盖主管 15% + 任务深度 15%，任务深度按场景平均耗时归一。业务权重为人工设定，反映场景对销售结果链路的直接影响：客户跟进 95、客户反馈 92、销售日报 88、会议查询 84、会议纪要 80、产品报价 70、文档生成 66、其他复杂指令 60、日程待办 50、账号权限 25、天气闲聊 8。<br>
+    <b>· 场景标签：</b>主战场 = 占比 ≥10% 且价值分 ≥70；待推广 = 占比 &lt;10% 但价值分 ≥70；走量 = 占比 ≥10% 但价值分 &lt;70；低优先 = 其余。<br>
+    <b>· 指令模版：</b>基于当前所选区间的真实高频指令改写，花括号为待替换参数，可一键复制；模版只覆盖价值分 ≥60 的场景，天气闲聊与账号权限类不提供。<br>
     <b>· 口径限制：</b>组织表只提供主管名单，不包含下属员工名单，因此本页不代表主管所辖团队的全量使用情况；12-11 为截至 14:03 的部分日。
   </div>
 </div>
@@ -953,7 +1016,7 @@ function mauTaskOpt(a,color,cat){return mauOption([
 
 /* ===== 初始化图表（空 option，后续 renderAll 填充） ===== */
 ['c_g_scale','c_g_done','c_g_agents','c_f_causes','c_f_cat_causes','c_f_rate','c_f_trend2','c_d_compare','c_d_ib','c_d_xz','c_f_trend','c_f_funnel','c_f_entries','c_m_compare','c_m_ib','c_m_xz','c_m_rate','c_t_compare','c_t_ib','c_t_xz','c_t_word_ib','c_t_word_xz'].forEach(id=>mk(id,{},id.startsWith('c_g')||id==='c_f_causes'||id==='c_f_cat_causes'||id==='c_f_rate'||id==='c_f_trend2'?'p-global':id.startsWith('c_d')||id.startsWith('c_f')?'p-daily':id.startsWith('c_m')?'p-monthly':'p-topic'));
-['c_s_trend','c_s_level','c_s_rank','c_s_scene','c_s_matrix','c_s_hour','c_s_period','c_s_heat'].forEach(id=>mk(id,{},'p-sales'));
+['c_s_trend','c_s_level','c_s_scene','c_s_matrix','c_s_hour','c_s_period','c_s_heat'].forEach(id=>mk(id,{},'p-sales'));
 // 样例原文点击展开/收起（事件委托，表格内容随区间重渲染也不失效）
 document.addEventListener('click',e=>{
   const box=e.target.closest('td.fs-msg .fs-msg-txt');
@@ -1299,6 +1362,20 @@ const SALES_SEGS = [
   {name:'晚间\n18-22', hours:[18,19,20,21]},
   {name:'深夜\n22-24', hours:[22,23]}
 ];
+/* 场景业务价值权重（0-100，人工设定）：场景对销售结果链路的直接影响程度 */
+const SALES_SCENE_VALUE = {
+  '客户跟进与商机':95,
+  '客户反馈与产品口碑':92,
+  '销售日报与团队管理':88,
+  '会议查询与检索':84,
+  '会议纪要与总结':80,
+  '产品咨询与报价':70,
+  '文档与报告生成':66,
+  '其他复杂指令':60,
+  '日程待办与提醒':50,
+  '账号权限与个人信息':25,
+  '天气生活与闲聊':8
+};
 
 function salesLevelOf(tasks, days){
   if(!tasks) return '未使用';
@@ -1383,6 +1460,29 @@ function aggSales(){
   });
   const segUsers=ranked.filter(u=>u.tasks>0).slice(0,10);
 
+  // ---- 场景：频次 / 深度 / 价值分 ----
+  const raw=SALES.scenes.map(()=>({n:0,done:0,dur:0,dc:0,us:new Set()}));
+  tasks.forEach(t=>{const x=raw[t.s];if(!x)return;x.n++;if(t.st==='已完成')x.done++;if(t.dur>0){x.dur+=t.dur;x.dc++;}x.us.add(t.u);});
+  const maxDur=Math.max.apply(null,raw.map(x=>x.dc?x.dur/x.dc:0).concat([1]));
+  const activeN=Math.max(active.length,1);
+  const sceneStats=SALES.scenes.map((name,i)=>{
+    const x=raw[i];
+    const rate=x.n?x.done/x.n*100:0;
+    const avgDur=x.dc?x.dur/x.dc:0;
+    const cov=x.us.size;
+    const w=SALES_SCENE_VALUE[name]||40;
+    const score=+(0.45*w+0.25*rate+0.15*(cov/activeN*100)+0.15*(avgDur/maxDur*100)).toFixed(1);
+    return {name,idx:i,n:x.n,share:total?+(x.n/total*100).toFixed(1):0,users:cov,rate:+rate.toFixed(1),avgDur:+avgDur.toFixed(0),w,score};
+  }).filter(s=>s.n>0);
+  const sceneFreq=sceneStats.slice().sort((a,b)=>b.n-a.n);
+  const sceneValue=sceneStats.slice().sort((a,b)=>b.score-a.score);
+  sceneStats.forEach(s=>{
+    s.tag = s.share>=10 && s.score>=70 ? '主战场'
+          : s.share<10 && s.score>=70 ? '待推广'
+          : s.share>=10 ? '走量' : '低优先';
+    s.tagClass = s.tag==='主战场' ? 'ok' : s.tag==='待推广' ? 'watch' : s.tag==='走量' ? 'warn' : '';
+  });
+
   return {
     dates, users, ranked, active, total, completed,
     rate: total?+(completed/total*100).toFixed(1):0,
@@ -1392,6 +1492,7 @@ function aggSales(){
     daily:dailyArr, sceneCounts, levelCounts, inactive, top3,
     peakDay, peakShare: total?+(peakDay.t/total*100).toFixed(1):0,
     hourArr, peakHour, periodArr, segUsers,
+    sceneStats, sceneFreq, sceneValue,
     afterWorkPct: total?+(afterWork/total*100).toFixed(1):0,
     weekendPct: total?+(weekend/total*100).toFixed(1):0,
     nightPct: total?+(night/total*100).toFixed(1):0,
@@ -1435,27 +1536,6 @@ function renderSalesLevel(A){
       {type:'text',left:'center',top:'46%',style:{text:'活跃主管',fontSize:11,fill:C.ink3,textAlign:'center'}}
     ]
   });
-}
-
-function renderSalesRank(A){
-  const top=A.ranked.slice(0,12).slice().reverse();
-  const lc={'高活跃':C.green,'中活跃':C.blue,'低活跃':C.amber,'未使用':'#aab5c5'};
-  const maxV=Math.max.apply(null,top.map(u=>u.tasks).concat([1]));
-  setOpt('c_s_rank',{
-    tooltip:{trigger:'axis',...tipStyle(),axisPointer:{type:'shadow'},formatter:p=>{
-      const u=top[p[0].dataIndex]; if(!u) return '';
-      return '<div style="font-weight:700;margin-bottom:4px">'+esc(u.name)+'</div>'+
-        '<div style="line-height:1.8">任务量 <b>'+u.tasks+'</b> 条 · 活跃 '+u.activeDays+' 天</div>'+
-        '<div style="line-height:1.8;color:#5b6779">'+esc(salesShortOrg(u))+'</div>'+
-        '<div style="line-height:1.8;color:#5b6779">主场景：'+esc(u.topScene||'—')+'</div>';
-    }},
-    grid:{left:78,right:58,top:8,bottom:18},
-    xAxis:{type:'value',...baseAxis(),minInterval:1,max:Math.ceil(maxV*1.08)},
-    yAxis:{type:'category',data:top.map(u=>u.name),...baseAxis(),axisLabel:{color:C.ink2,fontSize:11}},
-    series:[{type:'bar',barWidth:'56%',data:top.map(u=>({value:u.tasks,itemStyle:{color:lc[u.level]||C.blue,borderRadius:[0,4,4,0]}})),
-      label:{show:true,position:'right',distance:8,color:C.ink,fontWeight:700,fontSize:11,formatter:p=>p.value}}]
-  });
-  fitChartH('c_s_rank',top.length,260,30);
 }
 
 function renderSalesScene(A){
@@ -1616,29 +1696,28 @@ function renderSalesHeat(A){
 
 function renderSalesTables(A){
   const lc={'高活跃':'level-high','中活跃':'level-mid','低活跃':'level-low','未使用':'level-none'};
+  const barColor={'高活跃':C.green,'中活跃':C.blue,'低活跃':C.amber,'未使用':'#c3ccd9'};
+  const maxT=Math.max.apply(null,A.ranked.map(u=>u.tasks).concat([1]));
   const rows=A.ranked.map(u=>{
     const rk=u.rank<=3?'top'+u.rank:'';
     const org=esc(salesShortOrg(u));
     const rate=u.tasks?u.rate+'%':'—';
     const mp=salesMainPeriod(u);
     const awPct=u.tasks?+(u.afterWork/u.tasks*100).toFixed(1):0;
-    const wePct=u.tasks?+(u.weekend/u.tasks*100).toFixed(1):0;
-    return '<tr>'+
+    const trCls=u.rank<=3?'rk-row rk'+u.rank:'rk-row';
+    return '<tr class="'+trCls+'">'+
       '<td><span class="rank-badge '+rk+'">'+u.rank+'</span></td>'+
-      '<td><b>'+esc(u.name)+'</b></td>'+
-      '<td title="'+esc(u.orgLabel)+'">'+org+'</td>'+
-      '<td><b>'+u.tasks+'</b></td>'+
+      '<td><div class="who"><b>'+esc(u.name)+'</b><span class="org" title="'+esc(u.orgLabel)+'">'+org+'</span></div></td>'+
+      '<td>'+(u.tasks?'<div class="bar-cell"><b class="num">'+u.tasks+'</b><div class="track"><div class="fill" style="width:'+(u.tasks/maxT*100)+'%;background:'+barColor[u.level]+'"></div></div></div>':'<b class="num" style="color:#aab5c5">0</b>')+'</td>'+
       '<td>'+u.activeDays+'</td>'+
-      '<td>'+(u.last||'—')+'</td>'+
       '<td>'+rate+'</td>'+
       '<td>'+(u.tasks?esc(mp.name)+' · '+mp.value+' 条':'—')+'</td>'+
-      '<td>'+(u.tasks?'<div class="bar-cell"><div class="track"><div class="fill" style="width:'+awPct+'%;background:'+(awPct>=50?C.purple:C.blue)+'"></div></div><b>'+awPct+'%</b></div>':'—')+'</td>'+
-      '<td>'+(u.tasks?wePct+'%':'—')+'</td>'+
-      '<td>'+esc(u.topScene||'—')+'</td>'+
+      '<td>'+(u.tasks?awPct+'%':'—')+'</td>'+
+      '<td>'+(u.last||'—')+'</td>'+
       '<td><span class="level-pill '+lc[u.level]+'"><span class="dot"></span>'+u.level+'</span></td>'+
     '</tr>';
   }).join('');
-  document.getElementById('sales_table').innerHTML='<thead><tr><th>排名</th><th>主管</th><th>所属组织</th><th>任务数</th><th>活跃天数</th><th>最近活跃</th><th>完成率</th><th>主用时段</th><th>18 点后占比</th><th>周末占比</th><th>主要场景</th><th>活跃等级</th></tr></thead><tbody>'+(rows||'<tr><td colspan="12" class="sales-empty">当前组织范围无主管数据</td></tr>')+'</tbody>';
+  document.getElementById('sales_table').innerHTML='<thead><tr><th>排名</th><th>主管 / 组织</th><th>任务量</th><th>活跃天数</th><th>完成率</th><th>主用时段</th><th>18 点后</th><th>最近活跃</th><th>活跃等级</th></tr></thead><tbody>'+(rows||'<tr><td colspan="9" class="sales-empty">当前组织范围无主管数据</td></tr>')+'</tbody>';
 
   const sceneRows=A.sceneCounts.map(s=>{
     const idx=SALES.scenes.indexOf(s.name);
@@ -1652,6 +1731,103 @@ function renderSalesTables(A){
   document.getElementById('sales_scene_table').innerHTML='<thead><tr><th>场景</th><th>任务数</th><th>占比</th><th>覆盖主管</th><th>最高贡献</th><th>典型指令</th></tr></thead><tbody>'+(sceneRows||'<tr><td colspan="6" class="sales-empty">当前区间无任务</td></tr>')+'</tbody>';
 }
 
+/* ===== 场景榜单：高频 / 高价值 ===== */
+function renderSalesSceneRank(A){
+  const freq=A.sceneFreq.slice(0,6);
+  const val=A.sceneValue.slice(0,6);
+  const maxN=freq.length?freq[0].n:1;
+  const tagHtml=s=>s.tag?'<span class="tag '+(s.tagClass||'')+'">'+s.tag+'</span>':'';
+  const el=document.getElementById('sales_freq_list');
+  if(el) el.innerHTML=freq.map((s,i)=>
+    '<div class="rk-item'+(i<3?' hot':'')+'">'+
+      '<span class="rk-no'+(i<3?' n'+(i+1):'')+'">'+(i+1)+'</span>'+
+      '<div class="rk-main"><div class="rk-top"><b>'+esc(s.name)+'</b>'+tagHtml(s)+'</div>'+
+        '<div class="rk-bar"><i style="width:'+(s.n/maxN*100)+'%;background:'+PALETTE[i%PALETTE.length]+'"></i></div>'+
+        '<div class="rk-sub">覆盖 '+s.users+' 位主管 · 完成率 '+s.rate+'%</div></div>'+
+      '<div class="rk-val"><b>'+s.n+'</b><span>'+s.share+'%</span></div>'+
+    '</div>').join('');
+
+  const el2=document.getElementById('sales_value_list');
+  if(el2) el2.innerHTML=val.map((s,i)=>
+    '<div class="rk-item'+(i<3?' hot':'')+'">'+
+      '<span class="rk-no'+(i<3?' n'+(i+1):'')+'">'+(i+1)+'</span>'+
+      '<div class="rk-main"><div class="rk-top"><b>'+esc(s.name)+'</b>'+tagHtml(s)+'</div>'+
+        '<div class="rk-bar"><i style="width:'+s.score+'%;background:linear-gradient(90deg,#8b5cf6,#4f6bed)"></i></div>'+
+        '<div class="rk-sub">完成率 '+s.rate+'% · 平均耗时 '+(s.avgDur/60).toFixed(1)+' 分钟 · '+s.n+' 条</div></div>'+
+      '<div class="rk-val"><b>'+s.score+'</b><span>价值分</span></div>'+
+    '</div>').join('');
+}
+
+/* ===== 场景指令模版（基于真实高频指令改写） ===== */
+const SALES_TPL = {
+  '客户跟进与商机':[
+    {t:'项目进展复盘', q:'基于{客户名称}近{3 个月}的会议录音与跟进记录，整理项目进展：①已确认的需求与预算 ②关键决策人及态度 ③竞品介入情况 ④当前卡点与下一步动作。按时间线输出，每条结论标注来源会议与日期。'},
+    {t:'客户拜访盘点', q:'统计{时间范围}内{地区部/团队}的客户拜访与交流场次，按销售、客户、地区部三个维度汇总场次与总时长，并列出超过{30 天}未跟进的客户。'},
+    {t:'单客户全景档案', q:'把{客户名称}相关的全部录音、纪要与跟进记录汇总成一份客户档案，包含合作历史、在用产品、异议与投诉、关键联系人。'}
+  ],
+  '客户反馈与产品口碑':[
+    {t:'负面反馈清单', q:'近{1 个月}，客户对{多头/评分/其他数据产品}的负面评价有哪些？返回客户名称、评价原文、提出人、上传人、发生时间，并归纳出现次数最多的 3 类问题。'},
+    {t:'产品口碑对比', q:'按{产品线}汇总近{2 个月}客户的正向与负向反馈数量及占比，给出每个产品最集中的 3 个问题与 1 条改进建议。'},
+    {t:'客户卡点诊断', q:'{客户名称}目前有哪些卡点或未解决的问题？按「产品/价格/交付/关系」分类，标注最近一次提及时间与提出人。'}
+  ],
+  '会议查询与检索':[
+    {t:'团队交流盘点', q:'汇总{团队}{本周一至周日}的客户交流情况：录音总场次与总时长、按销售人员统计的场次与时长、区分对外客户会与内部会议、每场会议的时间与主题、已明确的决策与待办。'},
+    {t:'业务线会议检索', q:'最近{1 周}{AICC}业务线有哪些客户会议？列出时间、客户名称、参会销售、议题与结论。'},
+    {t:'沉默客户筛查', q:'找出近{60 天}没有任何客户交流记录的客户，按上次交流时间倒序，标注负责销售与地区部。'}
+  ],
+  '会议纪要与总结':[
+    {t:'单客户本周纪要', q:'总结{客户名称}这周的交流内容：客户需求、关注点、异议、下一步动作，并标注对应会议时间。'},
+    {t:'录音汇总表', q:'{时间范围}{地区部}的所有录音，按地区部、销售姓名、客户名称汇总录音条数与总时长，输出表格。'},
+    {t:'会议待办提取', q:'把{日期}的{会议名称}录音整理成纪要：结论、待办事项（含责任人与截止时间）、风险提示。'}
+  ],
+  '销售日报与团队管理':[
+    {t:'团队使用日报', q:'近{1 周}{团队}使用百销的情况：活跃人数、任务数、人均任务、TOP3 场景、异常任务，输出可直接发群的日报。'},
+    {t:'周报生成', q:'基于本周团队客户交流记录生成周报：本周成果、重点项目进展、客户反馈、下周计划，控制在{600 字}以内。'},
+    {t:'定时推送', q:'每天晚上{22:00}推送当日团队日报，每周日{9:00}推送周报，发送到{群/我的企微}。'}
+  ],
+  '产品咨询与报价':[
+    {t:'产品推广结构', q:'{时间范围}销售主要在推{哪些产品}？按产品线统计提及次数、涉及客户与销售，并说明各产品的高频异议。'},
+    {t:'报价方案', q:'基于{客户名称}的需求（{数据量/使用场景}），输出{产品}的报价方案与配置建议，含交付周期与计费方式。'}
+  ],
+  '其他复杂指令':[
+    {t:'扩大范围重算', q:'不要仅限于{华东二部}，把{全公司/全部地区部}的数据整体分析一遍，并与该团队做对比。'},
+    {t:'按维度拆分', q:'把上面的结果按{产品线/地区部/销售}拆分，说明每一类的数量、卡点与典型问题。'}
+  ]
+};
+
+function tplHtml(text){
+  return esc(text).replace(/\{([^}]+)\}/g,'<span class="ph">{$1}</span>');
+}
+function renderSalesTemplates(A){
+  const box=document.getElementById('sales_tpl');
+  if(!box) return;
+  const order=A.sceneValue.filter(s=>SALES_TPL[s.name]);
+  box.innerHTML=order.map((s,i)=>{
+    const items=SALES_TPL[s.name].map(x=>
+      '<div class="tpl-item">'+
+        '<div class="tt"><span>'+esc(x.t)+'</span><button class="tpl-copy" data-tx="'+esc(x.q)+'" onclick="copyTpl(this)">复制</button></div>'+
+        '<div class="tx">'+tplHtml(x.q)+'</div>'+
+      '</div>').join('');
+    const wide=(i===order.length-1 && order.length%2===1);
+    return '<div class="tpl-card'+(wide?' wide':'')+'">'+
+      '<div class="tpl-head"><div><b>'+esc(s.name)+'</b>'+(s.tag?'<span class="tag '+(s.tagClass||'')+'">'+s.tag+'</span>':'')+'</div>'+
+        '<span class="tpl-meta">'+s.n+' 条 · 覆盖 '+s.users+' 人 · 价值分 '+s.score+'</span></div>'+
+      '<div class="tpl-items">'+items+'</div></div>';
+  }).join('');
+}
+function copyTpl(btn){
+  const tx=btn.getAttribute('data-tx')||'';
+  const done=()=>{btn.textContent='已复制';btn.classList.add('done');setTimeout(()=>{btn.textContent='复制';btn.classList.remove('done');},1400);};
+  const fallback=()=>{
+    const ta=document.createElement('textarea');ta.value=tx;
+    ta.style.cssText='position:fixed;top:-1000px;opacity:0';document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done();}catch(e){}
+    document.body.removeChild(ta);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx).then(done).catch(fallback);}
+  else fallback();
+}
+
 function renderSalesInsight(A){
   const inactive=A.inactive.map(u=>u.name).join('、')||'无';
   const top=A.ranked.filter(u=>u.tasks>0)[0];
@@ -1661,12 +1837,18 @@ function renderSalesInsight(A){
   const meeting=sv('会议查询与检索')+sv('会议纪要与总结');
   const other=sv('其他复杂指令');
   const pct=n=>A.total?+(n/A.total*100).toFixed(1):0;
+  const fb=A.sceneValue.find(s=>s.name==='客户反馈与产品口碑');
+  const mq=A.sceneValue.find(s=>s.name==='会议查询与检索');
+  const top1=A.sceneValue[0];
   const html='<h4><span style="width:7px;height:7px;border-radius:2px;background:'+C.blue+';display:inline-block"></span>业务解读</h4>'+
     '<p><b>组织覆盖：</b>当前组织范围共 <b>'+A.users.length+' 位主管</b>，其中 <b>'+A.active.length+' 位活跃</b>，活跃率 <b>'+A.activeRate+'%</b>。未使用主管：<b>'+esc(inactive)+'</b>。</p>'+
     '<p><b>任务集中度：</b>TOP3 主管贡献 <b>'+A.top3Tasks+' 条</b>，占主管任务 <b>'+A.top3Share+'%</b>'+(top?'；最高为 <b>'+esc(top.name)+'</b>（'+top.tasks+' 条，活跃 '+top.activeDays+' 天）':'')+'。'+(A.top3Share>=50?'任务明显集中在少数主管，适合先沉淀高活跃主管的使用方法。':'任务分布相对分散，适合做全员场景化推广。')+'</p>'+
     '<p><b>场景结构：</b>客户相关场景占 <b>'+pct(customer)+'%</b>，会议相关占 <b>'+pct(meeting)+'%</b>，其他/复杂指令占 <b>'+pct(other)+'%</b>'+(scene?'；第一大场景为 <b>'+esc(scene.name)+'</b>（'+scene.value+' 条，'+pct(scene.value)+'%）':'')+'。</p>'+
     '<p><b>使用节奏：</b>区间内有任务的天数 <b>'+A.taskDays+'/'+A.dates.length+' 天</b>，人均 <b>'+A.avgTasks+' 条</b>；峰值出现在 <b>'+A.peakDay.d+'</b>（'+A.peakDay.t+' 条，占主管任务 <b>'+A.peakShare+'%</b>）'+(A.peakShare>=20?'，说明当前使用仍集中在个别推广/培训日，尚未形成日常化习惯。':'，日间分布较均衡。')+'</p>'+
     '<p><b>时段特征：</b>工作时段 9-18 占 <b>'+(A.total?+(A.periodArr[0].value/A.total*100).toFixed(1):0)+'%</b>，18 点后占 <b>'+A.afterWorkPct+'%</b>，其中 <b>18:00</b> 单小时贡献 <b>'+(A.total?+(A.hourArr[18].t/A.total*100).toFixed(1):0)+'%</b>；周末占 <b>'+A.weekendPct+'%</b>。'+(A.afterWorkPct>=40?'班后使用几乎与工作时段持平，说明 Agent 承接了大量「下班补作业」，IM 与移动端入口的体验优先级应更高。':'任务主要发生在工作时段内，属于在岗提效场景。')+'</p>'+
+    '<p><b>场景洞察：</b>高频与高价值并不重合。'+(top1?'<b>'+esc(top1.name)+'</b>占 '+top1.share+'%、价值分 '+top1.score+'，是当前主战场；':'')+
+      (fb?'<b>客户反馈与产品口碑</b>仅占 '+fb.share+'%，但价值分 '+fb.score+'、平均耗时 '+(fb.avgDur/60).toFixed(1)+' 分钟、完成率仅 '+fb.rate+'%，属于「高价值但不好用」，是最需要优化检索与归纳能力的场景；':'')+
+      (mq?'<b>会议查询与检索</b>只覆盖 '+mq.users+' 位主管（'+Math.round(mq.users/Math.max(A.active.length,1)*100)+'%），价值分却达 '+mq.score+'，是最明确的推广缺口。':'')+'</p>'+
     '<p><b>管理提示：</b>销管页当前仅覆盖组织表主管本人，不含下属团队；建议先针对未使用与低活跃主管做场景化培训，再用高活跃主管的真实任务模板做复制推广。</p>'+
     '<div class="tags"><span>主管本人</span><span>Bot-销售-V2</span><span>客户经营</span><span>活跃覆盖</span><span>场景复制</span></div>';
   document.getElementById('sales_insight').innerHTML=html;
@@ -1693,10 +1875,11 @@ function renderSales(){
   renderSalesPeriod(A);
   renderSalesHeat(A);
   renderSalesLevel(A);
-  renderSalesRank(A);
   renderSalesScene(A);
   renderSalesMatrix(A);
   renderSalesTables(A);
+  renderSalesSceneRank(A);
+  renderSalesTemplates(A);
   renderSalesInsight(A);
 }
 
