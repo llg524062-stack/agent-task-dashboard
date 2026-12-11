@@ -258,10 +258,13 @@ td b{color:var(--ink)}
 .kpis6{grid-template-columns:repeat(6,1fr)}
 
 /* 榜单样式 */
-.rk-table td{padding:10px 10px}
-.rk-table .bar-cell .num{width:26px;text-align:right;flex-shrink:0;font-weight:700;color:var(--ink);
+.rk-table th{text-align:center}
+.rk-table td{padding:10px 10px;text-align:center}
+.rk-table .bar-cell{justify-content:center;gap:7px}
+.rk-table .bar-cell .track{flex:0 0 92px;width:92px;min-width:92px}
+.rk-table .bar-cell .num{width:auto;min-width:18px;text-align:right;flex-shrink:0;font-weight:700;color:var(--ink);
   font-variant-numeric:tabular-nums}
-.rk-table .who{display:flex;flex-direction:column;line-height:1.35}
+.rk-table .who{display:flex;flex-direction:column;align-items:center;line-height:1.35}
 .rk-table .who b{font-size:12.5px}
 .rk-table .who .org{font-size:10.5px;color:var(--ink3)}
 .rk-table tr.rk-row.rk1 td{background:#fffbf2}
@@ -742,12 +745,6 @@ td b{color:var(--ink)}
   </div>
 
   <div class="card" style="margin-top:14px">
-    <h4>主管 × 时段热力图</h4>
-    <div class="hint">任务量 TOP10 主管的时段分布 · 颜色越深任务越集中，悬停查看占其个人任务比例</div>
-    <div class="chart" id="c_s_heat" style="height:340px"></div>
-  </div>
-
-  <div class="card" style="margin-top:14px">
     <h4>主管排名明细 <span class="chip ok"><span class="dot"></span>按任务数降序</span></h4>
     <div class="hint">排名按任务数降序，任务数相同按活跃天数降序；未使用主管保留在榜尾。主用时段取四段口径中任务最多的一段，18 点后占比用于识别非工作时间的隐性投入</div>
     <div style="overflow-x:auto"><table class="sales-table rk-table" id="sales_table"></table></div>
@@ -1016,7 +1013,7 @@ function mauTaskOpt(a,color,cat){return mauOption([
 
 /* ===== 初始化图表（空 option，后续 renderAll 填充） ===== */
 ['c_g_scale','c_g_done','c_g_agents','c_f_causes','c_f_cat_causes','c_f_rate','c_f_trend2','c_d_compare','c_d_ib','c_d_xz','c_f_trend','c_f_funnel','c_f_entries','c_m_compare','c_m_ib','c_m_xz','c_m_rate','c_t_compare','c_t_ib','c_t_xz','c_t_word_ib','c_t_word_xz'].forEach(id=>mk(id,{},id.startsWith('c_g')||id==='c_f_causes'||id==='c_f_cat_causes'||id==='c_f_rate'||id==='c_f_trend2'?'p-global':id.startsWith('c_d')||id.startsWith('c_f')?'p-daily':id.startsWith('c_m')?'p-monthly':'p-topic'));
-['c_s_trend','c_s_level','c_s_scene','c_s_matrix','c_s_hour','c_s_period','c_s_heat'].forEach(id=>mk(id,{},'p-sales'));
+['c_s_trend','c_s_level','c_s_scene','c_s_matrix','c_s_hour','c_s_period'].forEach(id=>mk(id,{},'p-sales'));
 // 样例原文点击展开/收起（事件委托，表格内容随区间重渲染也不失效）
 document.addEventListener('click',e=>{
   const box=e.target.closest('td.fs-msg .fs-msg-txt');
@@ -1656,44 +1653,6 @@ function renderSalesPeriod(A){
   }
 }
 
-function renderSalesHeat(A){
-  const users=A.segUsers;
-  if(!users.length){
-    if(chartMap['c_s_heat']) chartMap['c_s_heat'].ch.clear();
-    return;
-  }
-  const rows=users.slice().reverse();
-  const vals=rows.map(u=>SALES_SEGS.map(s=>s.hours.reduce((a,h)=>a+u.hc[h],0)));
-  let maxCell=1;
-  vals.forEach(r=>r.forEach(v=>{if(v>maxCell)maxCell=v;}));
-  const cells=[];
-  vals.forEach((r,y)=>r.forEach((v,x)=>{
-    cells.push({value:[x,y,v],label:{show:v>0,color:v>=maxCell*0.45?'#ffffff':'#46536b',fontSize:10,fontWeight:600}});
-  }));
-  setOpt('c_s_heat',{
-    tooltip:{trigger:'item',...tipStyle(),formatter:p=>{
-      const u=rows[p.data[1]], s=SALES_SEGS[p.data[0]], v=p.data[2];
-      const ph=salesPeakHour(u);
-      return '<div style="font-weight:700;margin-bottom:4px">'+esc(u.name)+' · '+s.name.replace('\n',' ')+'</div>'+
-        '<div style="line-height:1.9">任务 <b>'+v+'</b> 条（占其 '+u.tasks+' 条的 '+(u.tasks?+(v/u.tasks*100).toFixed(1):0)+'%）</div>'+
-        '<div style="line-height:1.9;color:#5b6779">个人峰值：'+(ph?String(ph.h).padStart(2,'0')+':00 · '+ph.v+' 条':'—')+'</div>'+
-        '<div style="line-height:1.9;color:#5b6779">18 点后占比：'+(u.tasks?+(u.afterWork/u.tasks*100).toFixed(1):0)+'%</div>';
-    }},
-    grid:{left:74,right:76,top:12,bottom:44},
-    xAxis:{type:'category',data:SALES_SEGS.map(s=>s.name),splitArea:{show:true},...baseAxis(),axisLine:{show:false},axisTick:{show:false},
-      axisLabel:{color:C.ink2,fontSize:10,lineHeight:14,interval:0}},
-    yAxis:{type:'category',data:rows.map(u=>u.name),splitArea:{show:true},...baseAxis(),axisLine:{show:false},axisTick:{show:false},
-      axisLabel:{color:C.ink2,fontSize:11}},
-    visualMap:{min:0,max:Math.max(maxCell,2),calculable:false,orient:'vertical',right:6,top:'middle',
-      itemWidth:10,itemHeight:110,text:['多','少'],textStyle:{color:C.ink3,fontSize:10},
-      inRange:{color:['#f4f6fd','#dbe2fb','#a9b8f5','#6a83ee','#3f56c9']}},
-    series:[{type:'heatmap',data:cells,
-      itemStyle:{borderColor:'#f6f8fb',borderWidth:2},
-      emphasis:{itemStyle:{shadowBlur:8,shadowColor:'rgba(24,39,75,.18)'}}}]
-  });
-  fitChartH('c_s_heat',rows.length,240,34);
-}
-
 function renderSalesTables(A){
   const lc={'高活跃':'level-high','中活跃':'level-mid','低活跃':'level-low','未使用':'level-none'};
   const barColor={'高活跃':C.green,'中活跃':C.blue,'低活跃':C.amber,'未使用':'#c3ccd9'};
@@ -1873,7 +1832,6 @@ function renderSales(){
   renderSalesTrend(A);
   renderSalesHour(A);
   renderSalesPeriod(A);
-  renderSalesHeat(A);
   renderSalesLevel(A);
   renderSalesScene(A);
   renderSalesMatrix(A);
