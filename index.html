@@ -321,7 +321,7 @@ td b{color:var(--ink)}
   <div class="hero-in">
     <div>
       <h1><span class="mark"></span>Agent 任务数据洞察看板</h1>
-      <p>基于近两个月任务明细，<b>剔除项目组白名单用户后</b>，按「IM Bot-Agent」与「小智」两类重构分析。切换上方维度查看全局、日活、月活、主题分析与<b>销管情况</b>。</p>
+      <p>基于近两个月任务明细，<b>剔除项目组白名单用户后</b>，按「IM Bot-Agent」与「小智」两类重构分析。切换上方维度查看全局、日活、月活、主题分析与<b>销售bot使用情况</b>。</p>
     </div>
     <div class="hero-meta">
       <span>统计区间 <b>2026-09-16 ~ 12-11</b></span>
@@ -339,7 +339,7 @@ td b{color:var(--ink)}
       <button class="tab" data-panel="p-daily"><span class="idx">02</span>日活</button>
       <button class="tab" data-panel="p-monthly"><span class="idx">03</span>月活</button>
       <button class="tab" data-panel="p-topic"><span class="idx">04</span>主题分析</button>
-      <button class="tab" data-panel="p-sales"><span class="idx">05</span>销管情况</button>
+      <button class="tab" data-panel="p-sales"><span class="idx">05</span>销售bot使用情况</button>
     </div>
     <div class="filter-group">
       <span class="fl"><span class="sq"></span>时间段</span>
@@ -676,10 +676,10 @@ td b{color:var(--ink)}
   </div>
 </div>
 
-<!-- ==================== 销管情况 ==================== -->
+<!-- ==================== 销售bot使用情况 ==================== -->
 <div class="panel" id="p-sales">
   <div class="sec-head">
-    <h2>销管情况 <span class="chip watch"><span class="dot"></span>Bot-销售-V2 · 主管本人</span></h2>
+    <h2>销售bot使用情况 <span class="chip watch"><span class="dot"></span>Bot-销售-V2 · 主管本人</span></h2>
     <span class="desc" id="sales_meta_text">组织主管使用洞察</span>
   </div>
   <div class="lead">
@@ -720,7 +720,7 @@ td b{color:var(--ink)}
     </div>
     <div class="card">
       <h4>活跃度分层</h4>
-      <div class="hint">高活跃 / 中活跃 / 低活跃 / 未使用 · 按任务量与活跃天数综合分层</div>
+      <div class="hint" id="s_level_note">高活跃 / 中活跃 / 低活跃 / 未使用 · 按本期活跃主管任务量分档，随区间自动重算</div>
       <div class="chart" id="c_s_level" style="height:300px"></div>
     </div>
   </div>
@@ -746,7 +746,7 @@ td b{color:var(--ink)}
 
   <div class="card" style="margin-top:14px">
     <h4>主管排名明细 <span class="chip ok"><span class="dot"></span>按任务数降序</span></h4>
-    <div class="hint">排名按任务数降序，任务数相同按活跃天数降序；未使用主管保留在榜尾。主用时段取四段口径中任务最多的一段，18 点后占比用于识别非工作时间的隐性投入</div>
+    <div class="hint">排名按任务数降序，任务数相同按活跃天数降序；未使用主管保留在榜尾。主用时段取四段口径中任务最多的一段；活跃等级按本期活跃主管任务量分档（前 25% 高 / 前 60% 中），随所选区间自动重算</div>
     <div style="overflow-x:auto"><table class="sales-table rk-table" id="sales_table"></table></div>
   </div>
 
@@ -1328,7 +1328,7 @@ function renderAll(){
   // 小智转化漏斗（日活 Tab）
   renderFunnel(XZ);
 
-  // 销管情况（独立组织筛选，时间与顶部导航联动）
+  // 销售bot使用情况（独立组织筛选，时间与顶部导航联动）
   if(SALES) renderSales();
 
   // 切换后尺寸刷新
@@ -1336,7 +1336,7 @@ function renderAll(){
   setTimeout(()=>resizePanel(ap),60);
 }
 
-/* ===== 销管情况：主管本人 × Bot-销售-V2 ===== */
+/* ===== 销售bot使用情况：主管本人 × Bot-销售-V2 ===== */
 const SALES_LEVELS = [
   {name:'高活跃', color:C.green},
   {name:'中活跃', color:C.blue},
@@ -1374,11 +1374,27 @@ const SALES_SCENE_VALUE = {
   '天气生活与闲聊':8
 };
 
-function salesLevelOf(tasks, days){
-  if(!tasks) return '未使用';
-  if(tasks>=30 || days>=10) return '高活跃';
-  if(tasks>=10 || days>=4) return '中活跃';
-  return '低活跃';
+/* 活跃度分层：标准随所选区间自动调整。
+   口径 = 本期活跃主管按任务量分档（前 25% 高 / 前 60% 中）+ 绝对下限（高 ≥5 条、中 ≥3 条）。
+   原口径「≥30 条或 ≥10 天」是绝对值，在 7 天区间里高活跃永远为空，已废弃。 */
+function assignSalesLevels(ranked){
+  const act=ranked.filter(u=>u.tasks>0);
+  const n=act.length;
+  const HI_FLOOR=5, MID_FLOOR=3;
+  const hiCut=n?Math.max(1,Math.ceil(n*0.25)):0;
+  const midCut=n?Math.max(hiCut,Math.ceil(n*0.6)):0;
+  ranked.forEach(u=>{u.level='未使用';});
+  act.forEach((u,i)=>{
+    if(i<hiCut&&u.tasks>=HI_FLOOR) u.level='高活跃';
+    else if(i<midCut&&u.tasks>=MID_FLOOR) u.level='中活跃';
+    else u.level='低活跃';
+  });
+  return {
+    activeN:n, hiN:hiCut, midN:midCut,
+    hiLine:n?act[Math.min(hiCut,n)-1].tasks:0,
+    midLine:n?act[Math.min(midCut,n)-1].tasks:0,
+    days:n?act[0].activeDays:0
+  };
 }
 function salesShortOrg(u){
   return String(u.orgLabel||'').replace(/^地区部 \/ /,'');
@@ -1417,10 +1433,10 @@ function aggSales(){
     u.rate=u.tasks?+(u.completed/u.tasks*100).toFixed(1):0;
     let max=0; u.topScene='';
     u.scene.forEach((v,i)=>{if(v>max){max=v;u.topScene=SALES.scenes[i];}});
-    u.level=salesLevelOf(u.tasks,u.activeDays);
   });
   const ranked=users.slice().sort((a,b)=>b.tasks-a.tasks||b.activeDays-a.activeDays||a.name.localeCompare(b.name,'zh'));
   ranked.forEach((u,i)=>u.rank=i+1);
+  const levelMeta=assignSalesLevels(ranked);
   const active=users.filter(u=>u.tasks>0);
   const total=tasks.length;
   const completed=users.reduce((s,u)=>s+u.completed,0);
@@ -1486,7 +1502,7 @@ function aggSales(){
     activeRate: users.length?+(active.length/users.length*100).toFixed(1):0,
     avgTasks: active.length?+(total/active.length).toFixed(1):0,
     taskDays: dailyArr.filter(x=>x.t>0).length,
-    daily:dailyArr, sceneCounts, levelCounts, inactive, top3,
+    daily:dailyArr, sceneCounts, levelCounts, levelMeta, inactive, top3,
     peakDay, peakShare: total?+(peakDay.t/total*100).toFixed(1):0,
     hourArr, peakHour, periodArr, segUsers,
     sceneStats, sceneFreq, sceneValue,
@@ -1519,6 +1535,9 @@ function renderSalesTrend(A){
 }
 
 function renderSalesLevel(A){
+  const m=A.levelMeta||{};
+  const note=document.getElementById('s_level_note');
+  if(note) note.textContent='按本期活跃主管任务量分档：前 '+(m.hiN||0)+' 名为高活跃（≥'+(m.hiLine||0)+' 条），第 '+((m.hiN||0)+1)+'-'+(m.midN||0)+' 名为中活跃（≥'+(m.midLine||0)+' 条），随区间自动重算';
   const data=SALES_LEVELS.map(l=>({name:l.name,value:A.levelCounts[l.name]||0,itemStyle:{color:l.color}}));
   const total=A.users.length;
   setOpt('c_s_level',{
@@ -1660,23 +1679,19 @@ function renderSalesTables(A){
   const rows=A.ranked.map(u=>{
     const rk=u.rank<=3?'top'+u.rank:'';
     const org=esc(salesShortOrg(u));
-    const rate=u.tasks?u.rate+'%':'—';
     const mp=salesMainPeriod(u);
-    const awPct=u.tasks?+(u.afterWork/u.tasks*100).toFixed(1):0;
     const trCls=u.rank<=3?'rk-row rk'+u.rank:'rk-row';
     return '<tr class="'+trCls+'">'+
       '<td><span class="rank-badge '+rk+'">'+u.rank+'</span></td>'+
       '<td><div class="who"><b>'+esc(u.name)+'</b><span class="org" title="'+esc(u.orgLabel)+'">'+org+'</span></div></td>'+
       '<td>'+(u.tasks?'<div class="bar-cell"><b class="num">'+u.tasks+'</b><div class="track"><div class="fill" style="width:'+(u.tasks/maxT*100)+'%;background:'+barColor[u.level]+'"></div></div></div>':'<b class="num" style="color:#aab5c5">0</b>')+'</td>'+
       '<td>'+u.activeDays+'</td>'+
-      '<td>'+rate+'</td>'+
       '<td>'+(u.tasks?esc(mp.name)+' · '+mp.value+' 条':'—')+'</td>'+
-      '<td>'+(u.tasks?awPct+'%':'—')+'</td>'+
       '<td>'+(u.last||'—')+'</td>'+
       '<td><span class="level-pill '+lc[u.level]+'"><span class="dot"></span>'+u.level+'</span></td>'+
     '</tr>';
   }).join('');
-  document.getElementById('sales_table').innerHTML='<thead><tr><th>排名</th><th>主管 / 组织</th><th>任务量</th><th>活跃天数</th><th>完成率</th><th>主用时段</th><th>18 点后</th><th>最近活跃</th><th>活跃等级</th></tr></thead><tbody>'+(rows||'<tr><td colspan="9" class="sales-empty">当前组织范围无主管数据</td></tr>')+'</tbody>';
+  document.getElementById('sales_table').innerHTML='<thead><tr><th>排名</th><th>主管 / 组织</th><th>任务量</th><th>活跃天数</th><th>主用时段</th><th>最近活跃</th><th>活跃等级</th></tr></thead><tbody>'+(rows||'<tr><td colspan="7" class="sales-empty">当前组织范围无主管数据</td></tr>')+'</tbody>';
 
   const sceneRows=A.sceneCounts.map(s=>{
     const idx=SALES.scenes.indexOf(s.name);
@@ -1808,7 +1823,7 @@ function renderSalesInsight(A){
     '<p><b>场景洞察：</b>高频与高价值并不重合。'+(top1?'<b>'+esc(top1.name)+'</b>占 '+top1.share+'%、价值分 '+top1.score+'，是当前主战场；':'')+
       (fb?'<b>客户反馈与产品口碑</b>仅占 '+fb.share+'%，但价值分 '+fb.score+'、平均耗时 '+(fb.avgDur/60).toFixed(1)+' 分钟、完成率仅 '+fb.rate+'%，属于「高价值但不好用」，是最需要优化检索与归纳能力的场景；':'')+
       (mq?'<b>会议查询与检索</b>只覆盖 '+mq.users+' 位主管（'+Math.round(mq.users/Math.max(A.active.length,1)*100)+'%），价值分却达 '+mq.score+'，是最明确的推广缺口。':'')+'</p>'+
-    '<p><b>管理提示：</b>销管页当前仅覆盖组织表主管本人，不含下属团队；建议先针对未使用与低活跃主管做场景化培训，再用高活跃主管的真实任务模板做复制推广。</p>'+
+    '<p><b>管理提示：</b>本页当前仅覆盖组织表主管本人，不含下属团队；建议先针对未使用与低活跃主管做场景化培训，再用高活跃主管的真实任务模板做复制推广。</p>'+
     '<div class="tags"><span>主管本人</span><span>Bot-销售-V2</span><span>客户经营</span><span>活跃覆盖</span><span>场景复制</span></div>';
   document.getElementById('sales_insight').innerHTML=html;
 }
@@ -1876,7 +1891,7 @@ function initSalesFilters(){
   });
 }
 
-/* 销管页时间快捷筛选状态同步（与顶部导航共用同一 curStart/curEnd） */
+/* 销售bot使用情况 时间快捷筛选状态同步（与顶部导航共用同一 curStart/curEnd） */
 function salesSyncChips(range){
   const chips=document.querySelectorAll('.schip');
   if(!chips.length) return;
