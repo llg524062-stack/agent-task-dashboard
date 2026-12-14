@@ -272,6 +272,13 @@ td b{color:var(--ink)}
 .rk-table tr.rk-row.rk3 td{background:#fdfaf7}
 .rk-table tr.rk-row:hover td{background:#f7f9fd}
 .rk-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.scn-bar{display:flex;height:16px;border-radius:6px;overflow:hidden;gap:2px;margin-top:14px;background:#f1f4f9}
+.scn-bar i{display:block;height:100%;min-width:2px}
+.scn-legend{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:10px}
+.scn-legend span{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2)}
+.scn-legend i{width:8px;height:8px;border-radius:2px;display:block}
+.scn-legend b{color:var(--ink);font-weight:720}
+.rk-list.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
 .rk-item{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;border:1px solid transparent}
 .rk-item.hot{background:#fafbfd;border-color:var(--line)}
 .rk-no{width:22px;height:22px;border-radius:7px;background:#f1f4f9;color:var(--ink3);font-size:11px;font-weight:750;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -312,7 +319,7 @@ td b{color:var(--ink)}
 .foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.9}
 .foot b{color:var(--ink2)}
 @media(max-width:1120px){.tabs-in{flex-wrap:wrap}.filter-group{margin-left:0;flex-wrap:wrap;row-gap:6px;justify-content:flex-start;width:100%;padding-top:8px;border-top:1px solid var(--line)}.tab-group{border-right:none;padding-right:0}.kpis6{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:1000px){.board,.grid2,.grid-hero,.compare-strip,.agent-grid,.agent-grid.g3,.agent-grid.g4,.tpl-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.kpis6{grid-template-columns:repeat(2,1fr)}.tpl-card.wide{grid-column:auto}.tpl-card.wide .tpl-items{grid-template-columns:1fr}.hero h1{font-size:23px}.sales-filter .sf-note{margin-left:0;white-space:normal}.sales-filter .sf-row{gap:7px}}
+@media(max-width:1000px){.board,.grid2,.grid-hero,.compare-strip,.agent-grid,.agent-grid.g3,.agent-grid.g4,.tpl-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.kpis6{grid-template-columns:repeat(2,1fr)}.rk-list.two-col{grid-template-columns:1fr}.scn-legend{gap:4px 12px}.tpl-card.wide{grid-column:auto}.tpl-card.wide .tpl-items{grid-template-columns:1fr}.hero h1{font-size:23px}.sales-filter .sf-note{margin-left:0;white-space:normal}.sales-filter .sf-row{gap:7px}}
 </style>
 </head>
 <body>
@@ -684,7 +691,7 @@ td b{color:var(--ink)}
   </div>
   <div class="lead">
     <span class="lb">本维度看点</span>
-    <span class="lt">先看 <b>组织覆盖与活跃率</b>，再按 <b>任务排名</b> 定位高/低活跃主管，最后下钻 <b>任务场景结构</b>。人员范围来自销售主管组织架构表，仅统计主管本人使用，不含下属团队。</span>
+    <span class="lt">先看 <b>组织覆盖与活跃率</b>，再按 <b>任务排名</b> 定位高/低活跃主管，最后下钻 <b>场景分布</b> 与 <b>高价值场景</b>。人员范围来自销售主管组织架构表，仅统计主管本人使用，不含下属团队。</span>
   </div>
 
   <div class="sales-filter">
@@ -750,36 +757,18 @@ td b{color:var(--ink)}
     <div style="overflow-x:auto"><table class="sales-table rk-table" id="sales_table"></table></div>
   </div>
 
-  <div class="grid2" style="margin-top:14px">
-    <div class="card">
-      <h4>任务场景分布</h4>
-      <div class="hint">基于任务指令关键词归类，非严格语义模型</div>
-      <div class="chart" id="c_s_scene" style="height:330px"></div>
-    </div>
-    <div class="card">
-      <h4>主管 × 场景结构</h4>
-      <div class="hint">任务量 TOP8 主管的场景构成 · 悬停查看任务数</div>
-      <div class="chart" id="c_s_matrix" style="height:330px"></div>
-    </div>
-  </div>
-
-  <div class="grid2" style="margin-top:14px">
-    <div class="card">
-      <h4>高频场景 TOP6 <span class="chip watch"><span class="dot"></span>按任务量</span></h4>
-      <div class="hint">任务量最多的场景，右侧为占主管任务的比例</div>
-      <div class="rk-list" id="sales_freq_list"></div>
-    </div>
-    <div class="card">
-      <h4>高价值场景 TOP6 <span class="chip purple"><span class="dot"></span>综合价值分</span></h4>
-      <div class="hint">价值分 = 业务权重 45% + 完成率 25% + 覆盖主管 15% + 任务深度 15%（0-100）</div>
-      <div class="rk-list" id="sales_value_list"></div>
-    </div>
+  <div class="card" style="margin-top:14px">
+    <h4>任务场景分布与明细 <span class="chip purple"><span class="dot"></span><span id="scn_total_n">0</span> 个场景</span></h4>
+    <div class="hint">上条为各场景任务量占比，下方表格为同口径明细（按任务指令关键词归类，非严格语义模型）；覆盖主管 = 在该场景有任务的主管数</div>
+    <div class="scn-bar" id="sales_scn_bar"></div>
+    <div class="scn-legend" id="sales_scn_legend"></div>
+    <div style="overflow-x:auto"><table class="sales-table" id="sales_scene_table"></table></div>
   </div>
 
   <div class="card" style="margin-top:14px">
-    <h4>场景明细</h4>
-    <div class="hint">场景任务量、覆盖主管数、最高贡献主管与典型指令</div>
-    <div style="overflow-x:auto"><table class="sales-table" id="sales_scene_table"></table></div>
+    <h4>高价值场景 TOP6 <span class="chip purple"><span class="dot"></span>综合价值分</span></h4>
+    <div class="hint">价值分 = 业务权重 60% + 覆盖主管 20% + 任务深度 20%（0-100），不含完成率；任务深度按场景平均耗时归一</div>
+    <div class="rk-list two-col" id="sales_value_list"></div>
   </div>
 
   <div class="card" style="margin-top:14px">
@@ -796,7 +785,7 @@ td b{color:var(--ink)}
     <b>· 活跃口径：</b>所选区间内至少产生 1 条任务即视为活跃；活跃率 = 活跃主管数 ÷ 组织范围主管数；人均任务 = 任务数 ÷ 活跃主管数。<br>
     <b>· 排名与场景：</b>排名按任务数降序、活跃天数降序；场景按任务指令关键词规则归类，未命中归入「其他/复杂指令」。<br>
     <b>· 时段口径：</b>取任务创建时间（Asia/Shanghai）的整点小时统计，跨天任务按发起时间归属。「工作时段」为 9:00-18:00，「晚间」为 18:00-22:00，「夜间」为 22:00-24:00 与 0:00-6:00；周末为周六日全部任务。<br>
-    <b>· 场景价值分：</b>价值分（0-100）= 业务权重 45% + 完成率 25% + 覆盖主管 15% + 任务深度 15%，任务深度按场景平均耗时归一。业务权重为人工设定，反映场景对销售结果链路的直接影响：客户跟进 95、客户反馈 92、销售日报 88、会议查询 84、会议纪要 80、产品报价 70、文档生成 66、其他复杂指令 60、日程待办 50、账号权限 25、天气闲聊 8。<br>
+    <b>· 场景价值分：</b>价值分（0-100）= 业务权重 60% + 覆盖主管 20% + 任务深度 20%，任务深度按场景平均耗时归一；完成率不参与评分，仅作为明细表中的参考列。业务权重为人工设定，反映场景对销售结果链路的直接影响：客户跟进 95、客户反馈 92、销售日报 88、会议查询 84、会议纪要 80、产品报价 70、文档生成 66、其他复杂指令 60、日程待办 50、账号权限 25、天气闲聊 8。<br>
     <b>· 场景标签：</b>主战场 = 占比 ≥10% 且价值分 ≥70；待推广 = 占比 &lt;10% 但价值分 ≥70；走量 = 占比 ≥10% 但价值分 &lt;70；低优先 = 其余。<br>
     <b>· 指令模版：</b>基于当前所选区间的真实高频指令改写，花括号为待替换参数，可一键复制；模版只覆盖价值分 ≥60 的场景，天气闲聊与账号权限类不提供。<br>
     <b>· 口径限制：</b>组织表只提供主管名单，不包含下属员工名单，因此本页不代表主管所辖团队的全量使用情况；12-11 为截至 14:03 的部分日。
@@ -1013,7 +1002,7 @@ function mauTaskOpt(a,color,cat){return mauOption([
 
 /* ===== 初始化图表（空 option，后续 renderAll 填充） ===== */
 ['c_g_scale','c_g_done','c_g_agents','c_f_causes','c_f_cat_causes','c_f_rate','c_f_trend2','c_d_compare','c_d_ib','c_d_xz','c_f_trend','c_f_funnel','c_f_entries','c_m_compare','c_m_ib','c_m_xz','c_m_rate','c_t_compare','c_t_ib','c_t_xz','c_t_word_ib','c_t_word_xz'].forEach(id=>mk(id,{},id.startsWith('c_g')||id==='c_f_causes'||id==='c_f_cat_causes'||id==='c_f_rate'||id==='c_f_trend2'?'p-global':id.startsWith('c_d')||id.startsWith('c_f')?'p-daily':id.startsWith('c_m')?'p-monthly':'p-topic'));
-['c_s_trend','c_s_level','c_s_scene','c_s_matrix','c_s_hour','c_s_period'].forEach(id=>mk(id,{},'p-sales'));
+['c_s_trend','c_s_level','c_s_hour','c_s_period'].forEach(id=>mk(id,{},'p-sales'));
 // 样例原文点击展开/收起（事件委托，表格内容随区间重渲染也不失效）
 document.addEventListener('click',e=>{
   const box=e.target.closest('td.fs-msg .fs-msg-txt');
@@ -1484,7 +1473,7 @@ function aggSales(){
     const avgDur=x.dc?x.dur/x.dc:0;
     const cov=x.us.size;
     const w=SALES_SCENE_VALUE[name]||40;
-    const score=+(0.45*w+0.25*rate+0.15*(cov/activeN*100)+0.15*(avgDur/maxDur*100)).toFixed(1);
+    const score=+(0.6*w+0.2*(cov/activeN*100)+0.2*(avgDur/maxDur*100)).toFixed(1);
     return {name,idx:i,n:x.n,share:total?+(x.n/total*100).toFixed(1):0,users:cov,rate:+rate.toFixed(1),avgDur:+avgDur.toFixed(0),w,score};
   }).filter(s=>s.n>0);
   const sceneFreq=sceneStats.slice().sort((a,b)=>b.n-a.n);
@@ -1551,49 +1540,6 @@ function renderSalesLevel(A){
       {type:'text',left:'center',top:'36%',style:{text:A.active.length+'/'+A.users.length,fontSize:21,fontWeight:700,fill:C.ink,textAlign:'center'}},
       {type:'text',left:'center',top:'46%',style:{text:'活跃主管',fontSize:11,fill:C.ink3,textAlign:'center'}}
     ]
-  });
-}
-
-function renderSalesScene(A){
-  const data=A.sceneCounts.map((s,i)=>({name:s.name,value:s.value,itemStyle:{color:PALETTE[i%PALETTE.length]}}));
-  setOpt('c_s_scene',{
-    tooltip:{trigger:'item',...tipStyle(),formatter:p=>p.name+'：<b>'+p.value+'</b> 条（'+p.percent+'%）'},
-    legend:{bottom:0,left:'center',width:'92%',itemWidth:9,itemHeight:9,itemGap:9,textStyle:{color:C.ink2,fontSize:10.5}},
-    series:[{type:'pie',radius:['42%','62%'],center:['50%','37%'],itemStyle:{borderColor:'#fff',borderWidth:2},label:{show:false},data:data}],
-    graphic:[
-      {type:'text',left:'center',top:'30%',style:{text:A.total,fontSize:20,fontWeight:700,fill:C.ink,textAlign:'center'}},
-      {type:'text',left:'center',top:'38.5%',style:{text:'主管任务',fontSize:11,fill:C.ink3,textAlign:'center'}}
-    ]
-  });
-}
-
-function renderSalesMatrix(A){
-  const top=A.ranked.filter(u=>u.tasks>0).slice(0,8).slice().reverse();
-  const sceneNames=A.sceneCounts.slice(0,6).map(s=>s.name);
-  const hasOther=A.sceneCounts.length>6;
-  const names=sceneNames.concat(hasOther?['其他场景']:[]);
-  const topSet=new Set(sceneNames);
-  const series=names.map((name,i)=>{
-    const data=top.map(u=>{
-      let v=0;
-      if(name==='其他场景'){ u.scene.forEach((n,j)=>{if(!topSet.has(SALES.scenes[j]))v+=n;}); }
-      else { const idx=SALES.scenes.indexOf(name); v=u.scene[idx]||0; }
-      return v;
-    });
-    return {name,type:'bar',stack:'scene',barWidth:'56%',data,itemStyle:{color:PALETTE[i%PALETTE.length]}};
-  });
-  setOpt('c_s_matrix',{
-    tooltip:{trigger:'axis',...tipStyle(),axisPointer:{type:'shadow'},formatter:p=>{
-      const u=top[p[0].dataIndex]; if(!u) return '';
-      let h='<div style="font-weight:700;margin-bottom:4px">'+esc(u.name)+' · '+u.tasks+' 条</div>';
-      p.forEach(x=>{if(x.value)h+='<div style="line-height:1.7">'+x.marker+x.seriesName+'：<b>'+x.value+'</b></div>';});
-      return h;
-    }},
-    legend:{top:0,left:'center',width:'96%',itemWidth:9,itemHeight:9,itemGap:8,textStyle:{color:C.ink2,fontSize:10}},
-    grid:{left:72,right:26,top:54,bottom:22},
-    xAxis:{type:'value',...baseAxis(),minInterval:1},
-    yAxis:{type:'category',data:top.map(u=>u.name),...baseAxis(),axisLabel:{color:C.ink2,fontSize:11}},
-    series:series
   });
 }
 
@@ -1703,23 +1649,20 @@ function renderSalesTables(A){
       '<td><div class="scene-sample"><span class="q" title="'+esc(sample.q)+'">'+esc(sample.q)+'</span><span class="n">出现 '+sample.n+' 次</span></div></td></tr>';
   }).join('');
   document.getElementById('sales_scene_table').innerHTML='<thead><tr><th>场景</th><th>任务数</th><th>占比</th><th>覆盖主管</th><th>最高贡献</th><th>典型指令</th></tr></thead><tbody>'+(sceneRows||'<tr><td colspan="6" class="sales-empty">当前区间无任务</td></tr>')+'</tbody>';
+
+  const bar=document.getElementById('sales_scn_bar');
+  const leg=document.getElementById('sales_scn_legend');
+  const tot=A.total||1;
+  if(bar) bar.innerHTML=A.sceneCounts.map((s,i)=>'<i style="width:'+(s.value/tot*100)+'%;background:'+PALETTE[i%PALETTE.length]+'" title="'+esc(s.name)+' '+s.value+' 条"></i>').join('');
+  if(leg) leg.innerHTML=A.sceneCounts.map((s,i)=>'<span><i style="background:'+PALETTE[i%PALETTE.length]+'"></i>'+esc(s.name)+' <b>'+s.value+'</b> · '+(s.value/tot*100).toFixed(1)+'%</span>').join('');
+  const cnt=document.getElementById('scn_total_n');
+  if(cnt) cnt.textContent=A.sceneCounts.length;
 }
 
-/* ===== 场景榜单：高频 / 高价值 ===== */
+/* ===== 高价值场景榜 ===== */
 function renderSalesSceneRank(A){
-  const freq=A.sceneFreq.slice(0,6);
   const val=A.sceneValue.slice(0,6);
-  const maxN=freq.length?freq[0].n:1;
   const tagHtml=s=>s.tag?'<span class="tag '+(s.tagClass||'')+'">'+s.tag+'</span>':'';
-  const el=document.getElementById('sales_freq_list');
-  if(el) el.innerHTML=freq.map((s,i)=>
-    '<div class="rk-item'+(i<3?' hot':'')+'">'+
-      '<span class="rk-no'+(i<3?' n'+(i+1):'')+'">'+(i+1)+'</span>'+
-      '<div class="rk-main"><div class="rk-top"><b>'+esc(s.name)+'</b>'+tagHtml(s)+'</div>'+
-        '<div class="rk-bar"><i style="width:'+(s.n/maxN*100)+'%;background:'+PALETTE[i%PALETTE.length]+'"></i></div>'+
-        '<div class="rk-sub">覆盖 '+s.users+' 位主管 · 完成率 '+s.rate+'%</div></div>'+
-      '<div class="rk-val"><b>'+s.n+'</b><span>'+s.share+'%</span></div>'+
-    '</div>').join('');
 
   const el2=document.getElementById('sales_value_list');
   if(el2) el2.innerHTML=val.map((s,i)=>
@@ -1727,7 +1670,7 @@ function renderSalesSceneRank(A){
       '<span class="rk-no'+(i<3?' n'+(i+1):'')+'">'+(i+1)+'</span>'+
       '<div class="rk-main"><div class="rk-top"><b>'+esc(s.name)+'</b>'+tagHtml(s)+'</div>'+
         '<div class="rk-bar"><i style="width:'+s.score+'%;background:linear-gradient(90deg,#8b5cf6,#4f6bed)"></i></div>'+
-        '<div class="rk-sub">完成率 '+s.rate+'% · 平均耗时 '+(s.avgDur/60).toFixed(1)+' 分钟 · '+s.n+' 条</div></div>'+
+        '<div class="rk-sub">覆盖 '+s.users+' 位主管 · 平均耗时 '+(s.avgDur/60).toFixed(1)+' 分钟 · '+s.n+' 条</div></div>'+
       '<div class="rk-val"><b>'+s.score+'</b><span>价值分</span></div>'+
     '</div>').join('');
 }
@@ -1848,8 +1791,6 @@ function renderSales(){
   renderSalesHour(A);
   renderSalesPeriod(A);
   renderSalesLevel(A);
-  renderSalesScene(A);
-  renderSalesMatrix(A);
   renderSalesTables(A);
   renderSalesSceneRank(A);
   renderSalesTemplates(A);
