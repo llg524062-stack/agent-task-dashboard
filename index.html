@@ -255,7 +255,7 @@ td b{color:var(--ink)}
 .scene-sample .n{color:var(--ink3);font-size:10.5px}
 .sales-insight p{margin-bottom:7px}
 .sales-empty{padding:26px 0;text-align:center;color:var(--ink3);font-size:12px}
-.kpis6{grid-template-columns:repeat(6,1fr)}
+.kpis5{grid-template-columns:repeat(5,1fr)}
 
 /* 榜单样式 */
 .rk-table th{text-align:center}
@@ -318,8 +318,8 @@ td b{color:var(--ink)}
 .fixed-sec .fk{font-size:11px;color:var(--ink3);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:3px 12px;display:inline-block;margin-top:-10px;margin-left:12px}
 .foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.9}
 .foot b{color:var(--ink2)}
-@media(max-width:1120px){.tabs-in{flex-wrap:wrap}.filter-group{margin-left:0;flex-wrap:wrap;row-gap:6px;justify-content:flex-start;width:100%;padding-top:8px;border-top:1px solid var(--line)}.tab-group{border-right:none;padding-right:0}.kpis6{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:1000px){.board,.grid2,.grid-hero,.compare-strip,.agent-grid,.agent-grid.g3,.agent-grid.g4,.tpl-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.kpis6{grid-template-columns:repeat(2,1fr)}.rk-list.two-col{grid-template-columns:1fr}.scn-legend{gap:4px 12px}.tpl-card.wide{grid-column:auto}.tpl-card.wide .tpl-items{grid-template-columns:1fr}.hero h1{font-size:23px}.sales-filter .sf-note{margin-left:0;white-space:normal}.sales-filter .sf-row{gap:7px}}
+@media(max-width:1120px){.tabs-in{flex-wrap:wrap}.filter-group{margin-left:0;flex-wrap:wrap;row-gap:6px;justify-content:flex-start;width:100%;padding-top:8px;border-top:1px solid var(--line)}.tab-group{border-right:none;padding-right:0}.kpis5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1000px){.board,.grid2,.grid-hero,.compare-strip,.agent-grid,.agent-grid.g3,.agent-grid.g4,.tpl-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.kpis5{grid-template-columns:repeat(2,1fr)}.rk-list.two-col{grid-template-columns:1fr}.scn-legend{gap:4px 12px}.tpl-card.wide{grid-column:auto}.tpl-card.wide .tpl-items{grid-template-columns:1fr}.hero h1{font-size:23px}.sales-filter .sf-note{margin-left:0;white-space:normal}.sales-filter .sf-row{gap:7px}}
 </style>
 </head>
 <body>
@@ -691,7 +691,7 @@ td b{color:var(--ink)}
   </div>
   <div class="lead">
     <span class="lb">本维度看点</span>
-    <span class="lt">先看 <b>组织覆盖与活跃率</b>，再按 <b>任务排名</b> 定位高/低活跃主管，最后下钻 <b>场景分布</b> 与 <b>高价值场景</b>。人员范围来自销售主管组织架构表，仅统计主管本人使用，不含下属团队。</span>
+    <span class="lt">先看 <b>使用概览</b> 判断覆盖与规模，再看 <b>活跃度与排名</b> 定位到人，然后用 <b>时间段</b> 判断使用节奏，最后下钻 <b>任务场景</b> 与 <b>高价值场景</b>。人员范围来自销售主管组织架构表，仅统计主管本人使用，不含下属团队。</span>
   </div>
 
   <div class="sales-filter">
@@ -717,7 +717,17 @@ td b{color:var(--ink)}
     </div>
   </div>
 
-  <div class="kpis kpis6" id="sales_kpis"></div>
+  <div class="subsec-title" style="margin-top:24px">
+    <span>使用概览 <span style="font-size:11.5px;font-weight:500;color:var(--ink3);margin-left:6px">组织覆盖、任务规模与使用强度，随上方时间 / 组织筛选联动</span></span>
+    <span class="chip purple"><span class="dot"></span><span id="s_chip_overview">—</span></span>
+  </div>
+
+  <div class="kpis kpis5" id="sales_kpis" style="margin-top:14px"></div>
+
+  <div class="subsec-title">
+    <span>活跃度与排名 <span style="font-size:11.5px;font-weight:500;color:var(--ink3);margin-left:6px">先看整体节奏与分层，再定位到人和主用时段</span></span>
+    <span class="chip purple"><span class="dot"></span>TOP3 占 <span id="s_chip_top3">—</span></span>
+  </div>
 
   <div class="grid2" style="margin-top:14px">
     <div class="card">
@@ -732,29 +742,34 @@ td b{color:var(--ink)}
     </div>
   </div>
 
-  <div class="subsec-title" style="margin-top:32px">
-    <span>使用时间段 <span style="font-size:11.5px;font-weight:500;color:var(--ink3);margin-left:6px">按任务创建时间（北京时间）取整点，与上方时间/组织筛选联动</span></span>
+  <div class="card" style="margin-top:14px">
+    <h4>主管排名明细 <span class="chip ok"><span class="dot"></span>按任务数降序</span></h4>
+    <div class="hint">主用时段取四段口径中任务最多的一段；活跃等级按本期活跃主管任务量分档（前 25% 高 / 前 60% 中），随所选区间自动重算；未使用主管保留在榜尾</div>
+    <div style="overflow-x:auto"><table class="sales-table rk-table" id="sales_table"></table></div>
+  </div>
+
+  <div class="subsec-title">
+    <span>使用时间段 <span style="font-size:11.5px;font-weight:500;color:var(--ink3);margin-left:6px">按任务创建时间（北京时间）取整点，工作时段按 9:00-20:00 计</span></span>
     <span class="chip purple"><span class="dot"></span>24 小时分布</span>
   </div>
 
   <div class="grid2" style="margin-top:14px">
     <div class="card">
       <h4>24 小时使用分布 <span class="chip watch"><span class="dot"></span>整点</span></h4>
-      <div class="hint">柱为任务量，折线为当小时活跃主管数；浅蓝底纹为工作时段 9:00-18:00</div>
+      <div class="hint">柱为任务量，折线为当小时活跃主管数；浅蓝底纹为工作时段 9:00-20:00</div>
       <div class="chart" id="c_s_hour" style="height:300px"></div>
     </div>
     <div class="card">
       <h4>时段结构</h4>
-      <div class="hint">四段口径：工作时段 9-18 / 晚间 18-22 / 早间 6-9 / 夜间 22-6</div>
+      <div class="hint">四段口径：工作时段 9-20 / 晚间 20-22 / 早间 6-9 / 夜间 22-6</div>
       <div class="chart" id="c_s_period" style="height:250px"></div>
       <div class="stat-line" id="s_period_stats"></div>
     </div>
   </div>
 
-  <div class="card" style="margin-top:14px">
-    <h4>主管排名明细 <span class="chip ok"><span class="dot"></span>按任务数降序</span></h4>
-    <div class="hint">排名按任务数降序，任务数相同按活跃天数降序；未使用主管保留在榜尾。主用时段取四段口径中任务最多的一段；活跃等级按本期活跃主管任务量分档（前 25% 高 / 前 60% 中），随所选区间自动重算</div>
-    <div style="overflow-x:auto"><table class="sales-table rk-table" id="sales_table"></table></div>
+  <div class="subsec-title">
+    <span>任务场景 <span style="font-size:11.5px;font-weight:500;color:var(--ink3);margin-left:6px">从「在用什么」到「值不值得推」，再到「怎么用」</span></span>
+    <span class="chip purple"><span class="dot"></span>分布 · 价值 · 模版</span>
   </div>
 
   <div class="card" style="margin-top:14px">
@@ -784,8 +799,8 @@ td b{color:var(--ink)}
     <b>· Agent 范围：</b>仅统计 <b>Bot-销售-V2线上环境使用</b>，不合并已暂停的「Bot-销售会议ASK- V1」。<br>
     <b>· 活跃口径：</b>所选区间内至少产生 1 条任务即视为活跃；活跃率 = 活跃主管数 ÷ 组织范围主管数；人均任务 = 任务数 ÷ 活跃主管数。<br>
     <b>· 排名与场景：</b>排名按任务数降序、活跃天数降序；场景按任务指令关键词规则归类，未命中归入「其他/复杂指令」。<br>
-    <b>· 时段口径：</b>取任务创建时间（Asia/Shanghai）的整点小时统计，跨天任务按发起时间归属。「工作时段」为 9:00-18:00，「晚间」为 18:00-22:00，「夜间」为 22:00-24:00 与 0:00-6:00；周末为周六日全部任务。<br>
-    <b>· 场景价值分：</b>价值分（0-100）= 业务权重 60% + 覆盖主管 20% + 任务深度 20%，任务深度按场景平均耗时归一；完成率不参与评分，仅作为明细表中的参考列。业务权重为人工设定，反映场景对销售结果链路的直接影响：客户跟进 95、客户反馈 92、销售日报 88、会议查询 84、会议纪要 80、产品报价 70、文档生成 66、其他复杂指令 60、日程待办 50、账号权限 25、天气闲聊 8。<br>
+    <b>· 时段口径：</b>取任务创建时间（Asia/Shanghai）的整点小时统计，跨天任务按发起时间归属。「工作时段」为 9:00-20:00，「晚间」为 20:00-22:00，「早间」为 6:00-9:00，「夜间」为 22:00-24:00 与 0:00-6:00；周末为周六日全部任务。<br>
+    <b>· 场景价值分：</b>价值分（0-100）= 业务权重 60% + 覆盖主管 20% + 任务深度 20%，任务深度按场景平均耗时归一；完成率不参与评分，也不在本页展示。业务权重为人工设定，反映场景对销售结果链路的直接影响：客户跟进 95、客户反馈 92、销售日报 88、会议查询 84、会议纪要 80、产品报价 70、文档生成 66、其他复杂指令 60、日程待办 50、账号权限 25、天气闲聊 8。<br>
     <b>· 场景标签：</b>主战场 = 占比 ≥10% 且价值分 ≥70；待推广 = 占比 &lt;10% 但价值分 ≥70；走量 = 占比 ≥10% 但价值分 &lt;70；低优先 = 其余。<br>
     <b>· 指令模版：</b>基于当前所选区间的真实高频指令改写，花括号为待替换参数，可一键复制；模版只覆盖价值分 ≥60 的场景，天气闲聊与账号权限类不提供。<br>
     <b>· 口径限制：</b>组织表只提供主管名单，不包含下属员工名单，因此本页不代表主管所辖团队的全量使用情况；12-11 为截至 14:03 的部分日。
@@ -1334,19 +1349,10 @@ const SALES_LEVELS = [
 ];
 /* 时段口径：按任务创建时间（北京时间）取整点 */
 const SALES_PERIODS = [
-  {name:'工作时段 9-18', hours:[9,10,11,12,13,14,15,16,17], color:C.blue},
-  {name:'晚间 18-22', hours:[18,19,20,21], color:C.purple},
+  {name:'工作时段 9-20', hours:[9,10,11,12,13,14,15,16,17,18,19], color:C.blue},
+  {name:'晚间 20-22', hours:[20,21], color:C.purple},
   {name:'早间 6-9', hours:[6,7,8], color:C.teal},
   {name:'夜间 22-6', hours:[22,23,0,1,2,3,4,5], color:'#aab5c5'}
-];
-const SALES_SEGS = [
-  {name:'凌晨\n0-6', hours:[0,1,2,3,4,5]},
-  {name:'早间\n6-9', hours:[6,7,8]},
-  {name:'上午\n9-12', hours:[9,10,11]},
-  {name:'午间\n12-14', hours:[12,13]},
-  {name:'下午\n14-18', hours:[14,15,16,17]},
-  {name:'晚间\n18-22', hours:[18,19,20,21]},
-  {name:'深夜\n22-24', hours:[22,23]}
 ];
 /* 场景业务价值权重（0-100，人工设定）：场景对销售结果链路的直接影响程度 */
 const SALES_SCENE_VALUE = {
@@ -1413,7 +1419,7 @@ function aggSales(){
     const h=t.h||0;
     u.hc[h]++;
     if((t.w||0)>=5) u.weekend++;
-    if(h>=18) u.afterWork++;
+    if(h>=20) u.afterWork++;
     if(h>=22||h<6) u.night++;
     tasks.push(t);
   });
@@ -1558,7 +1564,7 @@ function salesPeakHour(u){
   return h<0?null:{h,v};
 }
 function hourColor(h){
-  if(h>=18&&h<22) return C.purple;
+  if(h>=20&&h<22) return C.purple;
   if(h>=22||h<6) return '#aab5c5';
   if(h>=6&&h<9) return C.teal;
   return C.blue;
@@ -1585,7 +1591,7 @@ function renderSalesHour(A){
       {name:'任务量',type:'bar',barWidth:'58%',
         data:A.hourArr.map(x=>({value:x.t,itemStyle:{color:hourColor(x.h),opacity:x.t===maxV?1:.82,borderRadius:[3,3,0,0]}})),
         markArea:{silent:true,itemStyle:{color:'rgba(79,107,237,.045)'},
-          data:[[{xAxis:'9',name:'工作时段'},{xAxis:'17'}]]}},
+          data:[[{xAxis:'9',name:'工作时段'},{xAxis:'19'}]]}},
       {name:'活跃主管',type:'line',yAxisIndex:1,data:A.hourArr.map(x=>x.a),smooth:.25,symbol:'circle',symbolSize:5,
         lineStyle:{color:C.amber,width:2.2},itemStyle:{color:C.amber}}
     ]
@@ -1611,7 +1617,7 @@ function renderSalesPeriod(A){
   if(st){
     const peak=A.periodArr.slice().sort((a,b)=>b.value-a.value)[0]||{name:'—',value:0};
     st.innerHTML=[
-      ['18 点后任务',A.afterWorkPct+'%','占所选区间任务',C.purple],
+      ['20 点后任务',A.afterWorkPct+'%','占所选区间任务',C.purple],
       ['周末任务',A.weekendPct+'%','周六日合计',C.teal],
       ['夜间任务',A.nightPct+'%','22:00-6:00',C.amber]
     ].map(s=>'<div class="s"><div class="sl">'+s[0]+'</div><div class="sv" style="color:'+s[3]+'">'+s[1]+'</div><div class="sl">'+s[2]+'</div></div>').join('');
@@ -1762,9 +1768,9 @@ function renderSalesInsight(A){
     '<p><b>任务集中度：</b>TOP3 主管贡献 <b>'+A.top3Tasks+' 条</b>，占主管任务 <b>'+A.top3Share+'%</b>'+(top?'；最高为 <b>'+esc(top.name)+'</b>（'+top.tasks+' 条，活跃 '+top.activeDays+' 天）':'')+'。'+(A.top3Share>=50?'任务明显集中在少数主管，适合先沉淀高活跃主管的使用方法。':'任务分布相对分散，适合做全员场景化推广。')+'</p>'+
     '<p><b>场景结构：</b>客户相关场景占 <b>'+pct(customer)+'%</b>，会议相关占 <b>'+pct(meeting)+'%</b>，其他/复杂指令占 <b>'+pct(other)+'%</b>'+(scene?'；第一大场景为 <b>'+esc(scene.name)+'</b>（'+scene.value+' 条，'+pct(scene.value)+'%）':'')+'。</p>'+
     '<p><b>使用节奏：</b>区间内有任务的天数 <b>'+A.taskDays+'/'+A.dates.length+' 天</b>，人均 <b>'+A.avgTasks+' 条</b>；峰值出现在 <b>'+A.peakDay.d+'</b>（'+A.peakDay.t+' 条，占主管任务 <b>'+A.peakShare+'%</b>）'+(A.peakShare>=20?'，说明当前使用仍集中在个别推广/培训日，尚未形成日常化习惯。':'，日间分布较均衡。')+'</p>'+
-    '<p><b>时段特征：</b>工作时段 9-18 占 <b>'+(A.total?+(A.periodArr[0].value/A.total*100).toFixed(1):0)+'%</b>，18 点后占 <b>'+A.afterWorkPct+'%</b>，其中 <b>18:00</b> 单小时贡献 <b>'+(A.total?+(A.hourArr[18].t/A.total*100).toFixed(1):0)+'%</b>；周末占 <b>'+A.weekendPct+'%</b>。'+(A.afterWorkPct>=40?'班后使用几乎与工作时段持平，说明 Agent 承接了大量「下班补作业」，IM 与移动端入口的体验优先级应更高。':'任务主要发生在工作时段内，属于在岗提效场景。')+'</p>'+
+    '<p><b>时段特征：</b>工作时段 9-20 占 <b>'+(A.total?+(A.periodArr[0].value/A.total*100).toFixed(1):0)+'%</b>，20 点后占 <b>'+A.afterWorkPct+'%</b>，最忙整点为 <b>'+String(A.peakHour.h).padStart(2,'0')+':00</b>（'+A.peakHour.t+' 条，占 '+(A.total?+(A.peakHour.t/A.total*100).toFixed(1):0)+'%）；周末占 <b>'+A.weekendPct+'%</b>。'+(A.afterWorkPct>=30?'班后使用占到近三成，说明 Agent 承接了部分「下班补作业」，IM 与移动端入口体验优先级应更高。':'任务主要发生在工作时段内，属于在岗提效场景。')+'</p>'+
     '<p><b>场景洞察：</b>高频与高价值并不重合。'+(top1?'<b>'+esc(top1.name)+'</b>占 '+top1.share+'%、价值分 '+top1.score+'，是当前主战场；':'')+
-      (fb?'<b>客户反馈与产品口碑</b>仅占 '+fb.share+'%，但价值分 '+fb.score+'、平均耗时 '+(fb.avgDur/60).toFixed(1)+' 分钟、完成率仅 '+fb.rate+'%，属于「高价值但不好用」，是最需要优化检索与归纳能力的场景；':'')+
+      (fb?'<b>客户反馈与产品口碑</b>仅占 '+fb.share+'%，但价值分 '+fb.score+'、单次平均 '+(fb.avgDur/60).toFixed(1)+' 分钟、仅 '+fb.users+' 位主管在用，属于「价值高但渗透不足」，是最值得先做场景化推广的一类；':'')+
       (mq?'<b>会议查询与检索</b>只覆盖 '+mq.users+' 位主管（'+Math.round(mq.users/Math.max(A.active.length,1)*100)+'%），价值分却达 '+mq.score+'，是最明确的推广缺口。':'')+'</p>'+
     '<p><b>管理提示：</b>本页当前仅覆盖组织表主管本人，不含下属团队；建议先针对未使用与低活跃主管做场景化培训，再用高活跃主管的真实任务模板做复制推广。</p>'+
     '<div class="tags"><span>主管本人</span><span>Bot-销售-V2</span><span>客户经营</span><span>活跃覆盖</span><span>场景复制</span></div>';
@@ -1776,14 +1782,17 @@ function renderSales(){
   const A=aggSales();
   document.getElementById('sales_meta_text').textContent=SALES.meta.agent+' · 主管本人 '+SALES.meta.taskCount+' 条 / Bot 全量 '+SALES.meta.agentTotalTasks.toLocaleString()+' 条（'+SALES.meta.coveragePct+'%）';
   document.getElementById('sorg_note').textContent='组织内 '+A.users.length+' 位主管 · 活跃 '+A.active.length+' 位 · 任务 '+A.total+' 条';
+  const cOv=document.getElementById('s_chip_overview');
+  if(cOv) cOv.textContent=A.users.length+' 位主管 · '+A.total+' 条';
+  const cT3=document.getElementById('s_chip_top3');
+  if(cT3) cT3.textContent=A.top3Share+'%';
 
   const kpiDefs=[
     ['组织主管',A.users.length,'当前组织范围',C.blue],
     ['活跃主管',A.active.length,'活跃率 '+A.activeRate+'%',C.green],
     ['任务总数',A.total.toLocaleString(),'Bot 全量 '+SALES.meta.agentTotalTasks.toLocaleString()+' 条',C.purple],
     ['人均任务',A.avgTasks,'任务数 ÷ 活跃主管',C.teal],
-    ['有任务天数',A.taskDays,'区间 '+A.dates.length+' 天',C.amber],
-    ['任务完成率',A.rate+'%','已完成 ÷ 任务总数',C.red]
+    ['有任务天数',A.taskDays,'区间 '+A.dates.length+' 天',C.amber]
   ];
   document.getElementById('sales_kpis').innerHTML=kpiDefs.map(k=>'<div class="kpi"><div class="lab"><span class="sq" style="background:'+k[3]+'"></span>'+k[0]+'</div><div class="val" style="color:'+k[3]+'">'+k[1]+'</div><div class="sub">'+k[2]+'</div></div>').join('');
 
