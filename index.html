@@ -764,14 +764,14 @@ td b{color:var(--ink)}
     </div>
     <div class="card">
       <h4>活跃度分层</h4>
-      <div class="hint" id="s_level_note">高活跃 / 中活跃 / 低活跃 / 未使用 · 按本期活跃主管任务量分档，随区间自动重算</div>
+      <div class="hint" id="s_level_note">高活跃 / 中活跃 / 低活跃 / 未使用 · 按本期任务量分档：>20 条高活跃，7-20 条中活跃，1-6 条低活跃</div>
       <div class="chart" id="c_s_level" style="height:300px"></div>
     </div>
   </div>
 
   <div class="card" style="margin-top:14px">
     <h4>主管排名明细 <span class="chip ok"><span class="dot"></span>按任务数降序</span></h4>
-    <div class="hint">主用时段取四段口径中任务最多的一段；活跃等级按本期活跃主管任务量分档（前 25% 高 / 前 60% 中），随所选区间自动重算；未使用主管保留在榜尾</div>
+    <div class="hint">主用时段取四段口径中任务最多的一段；活跃等级按本期任务量固定阈值分档：>20 条高活跃、7-20 条中活跃、1-6 条低活跃（0 条未使用）；未使用主管保留在榜尾</div>
     <div style="overflow-x:auto"><table class="sales-table rk-table" id="sales_table"></table></div>
   </div>
 
@@ -1405,27 +1405,18 @@ const SALES_SCENE_VALUE = {
   '天气生活与闲聊':8
 };
 
-/* 活跃度分层：标准随所选区间自动调整。
-   口径 = 本期活跃主管按任务量分档（前 25% 高 / 前 60% 中）+ 绝对下限（高 ≥5 条、中 ≥3 条）。
-   原口径「≥30 条或 ≥10 天」是绝对值，在 7 天区间里高活跃永远为空，已废弃。 */
+/* 活跃度分层：固定任务量阈值（2026-12-18 口径）。
+   >20 条 = 高活跃；7-20 条 = 中活跃；1-6 条 = 低活跃；0 条 = 未使用。
+   原「前 25% 高 / 前 60% 中」百分位分档与更早「≥30 条或 ≥10 天」均已废弃。 */
 function assignSalesLevels(ranked){
-  const act=ranked.filter(u=>u.tasks>0);
-  const n=act.length;
-  const HI_FLOOR=5, MID_FLOOR=3;
-  const hiCut=n?Math.max(1,Math.ceil(n*0.25)):0;
-  const midCut=n?Math.max(hiCut,Math.ceil(n*0.6)):0;
-  ranked.forEach(u=>{u.level='未使用';});
-  act.forEach((u,i)=>{
-    if(i<hiCut&&u.tasks>=HI_FLOOR) u.level='高活跃';
-    else if(i<midCut&&u.tasks>=MID_FLOOR) u.level='中活跃';
-    else u.level='低活跃';
+  let hiN=0, midN=0, lowN=0;
+  ranked.forEach(u=>{
+    if(u.tasks<=0){u.level='未使用';return;}
+    if(u.tasks>20){u.level='高活跃';hiN++;}
+    else if(u.tasks>=7){u.level='中活跃';midN++;}
+    else {u.level='低活跃';lowN++;}
   });
-  return {
-    activeN:n, hiN:hiCut, midN:midCut,
-    hiLine:n?act[Math.min(hiCut,n)-1].tasks:0,
-    midLine:n?act[Math.min(midCut,n)-1].tasks:0,
-    days:n?act[0].activeDays:0
-  };
+  return {activeN:hiN+midN+lowN, hiN, midN, lowN, hiLine:21, midLine:7, lowLine:7};
 }
 function salesShortOrg(u){
   return String(u.orgLabel||'').replace(/^地区部 \/ /,'');
@@ -1571,7 +1562,7 @@ function renderSalesTrend(A){
 function renderSalesLevel(A){
   const m=A.levelMeta||{};
   const note=document.getElementById('s_level_note');
-  if(note) note.textContent='按本期活跃主管任务量分档：前 '+(m.hiN||0)+' 名为高活跃（≥'+(m.hiLine||0)+' 条），第 '+((m.hiN||0)+1)+'-'+(m.midN||0)+' 名为中活跃（≥'+(m.midLine||0)+' 条），随区间自动重算';
+  if(note) note.textContent='按本期任务量分档：高活跃 >20 条 · 中活跃 7-20 条 · 低活跃 1-6 条 · 未使用 0 条';
   const data=SALES_LEVELS.map(l=>({name:l.name,value:A.levelCounts[l.name]||0,itemStyle:{color:l.color}}));
   const total=A.users.length;
   setOpt('c_s_level',{
